@@ -7,8 +7,9 @@
  * message written to it straight away, then the scan carries on.
  *
  * espFace shows the state, a counter and a log, and lets you change the
- * message, speed, animation and range while it runs. Open the espFace app or
- * http://<ip of the ESP32>/ in a browser. Settings are kept across restarts.
+ * message, speed, animation and range while it runs. The ESP32 opens its own
+ * hotspot: join it and open the espFace app or http://192.168.4.1/ in a
+ * browser. Settings are kept across restarts.
  *
  * Needs: ESP32 Arduino core 3.x (what espFace asks for), the "espFace"
  * library and ArduinoJson 7. Choose Tools > Partition Scheme > "Huge APP":
@@ -51,13 +52,13 @@ static const uint8_t DEFAULT_SPEED       = 4;      // 1 (slow) .. 8 (fast)
 static const uint8_t DEFAULT_MODE        = 0;      // 0 scroll left, see MODE_NAMES below
 static const int     DEFAULT_MIN_RSSI    = -75;    // ignore badges with a weaker signal (about a few metres)
 
-// WiFi name, password and panel PIN come from secrets.h (copy secrets.example.h).
-// Without that file: WiFi stored on the device or a setup hotspot "espFace-<id>", no PIN.
+// Hotspot name, password and panel PIN come from secrets.h (copy secrets.example.h).
+// Without that file: open hotspot "espFace-<id>", no PIN.
 #if __has_include("secrets.h")
 #include "secrets.h"
 #else
-static const char     WIFI_SSID[]        = "";
-static const char     WIFI_PASS[]        = "";
+static const char     HOTSPOT_SSID[]     = "";
+static const char     HOTSPOT_PASS[]     = "";
 static const char     UI_PIN[]           = "";
 #endif
 
@@ -745,8 +746,7 @@ void setup() {
 
   face.begin("Flash all the badges");
   if (UI_PIN[0]) face.setPin(UI_PIN);
-  if (WIFI_SSID[0]) face.wifi().connect(WIFI_SSID, WIFI_PASS);
-  else face.wifi().autoConnect();
+  face.wifi().startAp(HOTSPOT_SSID[0] ? HOTSPOT_SSID : nullptr, HOTSPOT_PASS);   // hotspot only, never joins a WiFi
   buildPanel();
 
   WiFi.setSleep(true);                             // WiFi modem sleep must stay on while Bluetooth is in use

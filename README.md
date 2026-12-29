@@ -17,14 +17,14 @@ The sketch was built and tested on an ESP32-S3 with 16 MB flash and 8 MB PSRAM.
 
 ## Settings
 
-WiFi and the panel PIN go into `secrets.h`, which is not committed. Copy `secrets.example.h` to `secrets.h` and fill it in:
+The hotspot and the panel PIN go into `secrets.h`, which is not committed. Copy `secrets.example.h` to `secrets.h` and fill it in:
 
 | Setting | Meaning |
 | --- | --- |
-| `WIFI_SSID`, `WIFI_PASS` | WiFi for the control panel. Leave the name empty to use the WiFi stored on the device. |
+| `HOTSPOT_SSID`, `HOTSPOT_PASS` | Name and password of the hotspot the ESP32 opens for the control panel. Empty name = `espFace-<id>`. The password needs 8 characters or more, empty = open hotspot. |
 | `UI_PIN` | PIN the control panel asks for. Leave empty for none. |
 
-Without `secrets.h` the sketch still builds. It then uses the WiFi stored on the device, or opens a setup hotspot, and asks for no PIN.
+Without `secrets.h` the sketch still builds. It then opens an unprotected hotspot called `espFace-<id>` and asks for no PIN.
 
 The other settings are at the top of `main.ino`:
 
@@ -73,7 +73,7 @@ A badge that is done is left alone for as long as it stays in Bluetooth mode. On
 
 ### Control panel
 
-Open the espFace app, or `http://<ip of the ESP32>/` in a browser. If the configured WiFi is not reachable, the ESP32 opens its own hotspot called `espFace-<id>` and the panel is at `http://192.168.4.1/`.
+The ESP32 does not join a WiFi. It opens its own hotspot. Join it, then open the espFace app, or `http://192.168.4.1/` in a browser.
 
 The panel has two pages:
 
