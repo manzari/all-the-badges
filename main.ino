@@ -1,5 +1,5 @@
 /*
- * Auto-flasher ("flash all the badges") for FOSSASIA / Badge Magic LED name badges (44x11 pixels)
+ * Auto-flasher ("all the badges") for FOSSASIA / Badge Magic LED name badges (44x11 pixels)
  * with an espFace control panel (https://espface.manzari.dev).
  *
  * Runs on an ESP32 with WiFi and Bluetooth LE (ESP32, C3, S3, C6 - not the S2).
@@ -18,7 +18,8 @@
  * Badge protocol and font come from github.com/fossasia/badgemagic-firmware
  * (BadgeBLE.md) and github.com/fossasia/badgemagic-app (Apache-2.0).
  *
- * The same lines also go to the serial monitor at 115200 baud.
+ * The panel is also served on the serial port at 115200 baud (espFace serial
+ * transport), so no log lines are printed there.
  *
  * Onboard RGB LED: breathes dim green while scanning, blinks red at full
  * power while a badge is being written.
@@ -235,7 +236,6 @@ static void say(const char *color, const char *fmt, ...) {
   va_start(args, fmt);
   vsnprintf(line, sizeof(line), fmt, args);
   va_end(args);
-  Serial.println(line);
   face.ui().logLine("log", line, color);           // color may be nullptr = default colour
 }
 
@@ -744,7 +744,9 @@ void setup() {
   cfg.knownOnly = false;
   cfg.enabled   = true;
 
-  face.begin("Flash all the badges");
+  face.logTo(nullptr);                             // Serial carries the panel, keep log lines off it
+  face.serial(Serial);
+  face.begin("All the badges");
   if (UI_PIN[0]) face.setPin(UI_PIN);
   face.wifi().startAp(HOTSPOT_SSID[0] ? HOTSPOT_SSID : nullptr, HOTSPOT_PASS);   // hotspot only, never joins a WiFi
   buildPanel();

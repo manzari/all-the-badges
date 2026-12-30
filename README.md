@@ -1,4 +1,4 @@
-# Flash all the badges
+# All the badges
 
 An ESP32 sketch that writes one message to every FOSSASIA / Badge Magic LED name badge (44x11 pixels) that comes into Bluetooth range.
 
@@ -90,9 +90,9 @@ Settings are kept across restarts. The message takes plain ASCII only, up to 120
 | Blinking red, fast and bright | Writing to a badge |
 | Off | Paused, or the message is empty |
 
-### Serial log
+### Serial
 
-The log lines also go to the serial port at 115200 baud.
+The panel is also served on the serial port at 115200 baud, for an espFace client connected over USB. The log is in the panel, it is no longer printed as plain text.
 
 ## Troubleshooting
 
