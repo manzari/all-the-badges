@@ -4,6 +4,8 @@ An ESP32 sketch that writes one message to every FOSSASIA / Badge Magic LED name
 
 It scans all the time. As soon as a badge shows up in Bluetooth mode, the message is written to it and the scan carries on. A control panel built with [espFace](https://espface.manzari.dev) shows the state, a counter and a log, and lets you change the message while it runs.
 
+Control it with [espFace](https://espface.manzari.dev), over the ESP32's own hotspot or over USB.
+
 Only use it on badges you own or are allowed to change. It overwrites whatever is stored on the badge.
 
 ## What you need
@@ -73,7 +75,7 @@ A badge that is done is left alone for as long as it stays in Bluetooth mode. On
 
 ### Control panel
 
-The ESP32 does not join a WiFi. It opens its own hotspot. Join it, then open the espFace app, or `http://192.168.4.1/` in a browser.
+The ESP32 does not join a WiFi. It opens its own hotspot. Join it, then open the [espFace](https://espface.manzari.dev) app, or `http://192.168.4.1/` in a browser.
 
 The panel has two pages:
 
